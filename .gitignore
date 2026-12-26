@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Credentials and saved logins
+.env
+.env.*
+!.env.example
+playwright/.auth/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+
+# macOS
+.DS_Store
