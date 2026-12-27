@@ -1,0 +1,5 @@
+export const loginMessages = {
+  invalidLogin: 'Invalid email or password',
+  emailRequired: 'Email is required',
+  passwordRequired: 'Password is required',
+};
