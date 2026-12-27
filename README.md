@@ -2,7 +2,7 @@
 
 UI and API tests for [Toolshop](https://practicesoftwaretesting.com), a practice store by Testsmith. Built with Playwright and TypeScript.
 
-This is the project setup. Tests come next.
+The first tests cover login and user roles.
 
 ## Setup
 
@@ -14,7 +14,7 @@ npx playwright install
 cp .env.example .env
 ```
 
-Then replace the placeholders in `.env`.
+Then replace the placeholders in `.env` with an admin login.
 
 ## Commands
 
