@@ -9,7 +9,7 @@ if (existsSync('.env')) {
 function requireEnv(name: string): string {
   const value = process.env[name];
   if (!value || value === 'replace-me') {
-    throw new Error(`Missing ${name}. Set it in .env (see .env.example).`);
+    throw new Error(`Missing ${name}. Set it in .env, or in GitHub secrets for CI.`);
   }
   return value;
 }
