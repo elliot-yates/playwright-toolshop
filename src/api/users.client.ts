@@ -1,25 +1,38 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import type { Customer } from '../data/users';
+import { readJson } from './read-json';
 
 export class UsersClient {
   constructor(private readonly request: APIRequestContext) {}
 
-  async register(customer: Customer): Promise<void> {
-    const response = await this.request.post('/users/register', { data: customer });
-    await this.checkResponse(response, 'Register');
+  register(customer: Customer): Promise<APIResponse> {
+    return this.request.post('/users/register', { data: customer });
   }
 
-  // Returns the token that proves the user is logged in.
-  async login(email: string, password: string): Promise<string> {
-    const response = await this.request.post('/users/login', { data: { email, password } });
-    await this.checkResponse(response, 'Login');
-    const body = (await response.json()) as { access_token: string };
+  login(email: string, password: string): Promise<APIResponse> {
+    return this.request.post('/users/login', { data: { email, password } });
+  }
+
+  logout(token: string): Promise<APIResponse> {
+    return this.request.get('/users/logout', { headers: this.loginHeader(token) });
+  }
+
+  getProfile(token: string): Promise<APIResponse> {
+    return this.request.get('/users/me', { headers: this.loginHeader(token) });
+  }
+
+  // Leave out the token to send the request without a login.
+  getUsers(token?: string): Promise<APIResponse> {
+    return this.request.get('/users', { headers: token ? this.loginHeader(token) : {} });
+  }
+
+  // Logs in and returns the token that proves who the user is.
+  async getToken(email: string, password: string): Promise<string> {
+    const body = await readJson<{ access_token: string }>(await this.login(email, password));
     return body.access_token;
   }
 
-  private async checkResponse(response: APIResponse, action: string): Promise<void> {
-    if (!response.ok()) {
-      throw new Error(`${action} failed: ${response.status()} ${await response.text()}`);
-    }
+  private loginHeader(token: string) {
+    return { Authorization: `Bearer ${token}` };
   }
 }

@@ -28,3 +28,9 @@ jobs:
 
       - name: Type check, lint and format check
         run: npm run check
+
+      - name: Run API tests
+        run: npm run test:api
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}

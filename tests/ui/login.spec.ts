@@ -1,7 +1,7 @@
-import { getAdminCredentials } from '../src/config/env';
-import { loginMessages } from '../src/data/messages';
-import { buildCustomer } from '../src/data/users';
-import { expect, test } from '../src/fixtures/test';
+import { getAdminCredentials } from '../../src/config/env';
+import { loginMessages } from '../../src/data/messages';
+import { buildCustomer } from '../../src/data/users';
+import { expect, test } from '../../src/fixtures/test';
 
 test.describe('Login', () => {
   test('customer logs in and lands on their account', async ({

@@ -1,5 +1,5 @@
-import { savedLogins } from '../src/config/saved-logins';
-import { expect, test } from '../src/fixtures/test';
+import { savedLogins } from '../../src/config/saved-logins';
+import { expect, test } from '../../src/fixtures/test';
 
 test.describe('Signed out', () => {
   test('account page sends the visitor to login', async ({ page, loginPage }) => {

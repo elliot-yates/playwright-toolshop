@@ -4,7 +4,6 @@ import { env } from './src/config/env';
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
-  testDir: './tests',
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
@@ -17,10 +16,27 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
+    { name: 'api', testDir: './tests/api' },
+
     // Saves a login for each role. The browsers wait for this to finish.
-    { name: 'setup', testMatch: 'auth.setup.ts' },
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, dependencies: ['setup'] },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, dependencies: ['setup'] },
+    { name: 'setup', testDir: './tests/ui', testMatch: 'auth.setup.ts' },
+    {
+      name: 'chromium',
+      testDir: './tests/ui',
+      use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'firefox',
+      testDir: './tests/ui',
+      use: { ...devices['Desktop Firefox'] },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'webkit',
+      testDir: './tests/ui',
+      use: { ...devices['Desktop Safari'] },
+      dependencies: ['setup'],
+    },
   ],
 });

@@ -4,7 +4,9 @@
 
 UI and API tests for [Toolshop](https://practicesoftwaretesting.com), a practice store by Testsmith. Built with Playwright and TypeScript.
 
-The first tests cover login and user roles.
+The UI tests cover login and user roles.
+
+The API tests cover products, users and who can see the user list.
 
 ## Setup
 
@@ -20,7 +22,8 @@ Then replace the placeholders in `.env` with an admin login.
 
 ## Commands
 
-- `npm test` runs the tests.
+- `npm test` runs all the tests.
+- `npm run test:api` runs only the API tests. They need no browser.
 - `npm run check` runs the type check, lint and format check.
 
-GitHub Actions runs `npm run check` on every pull request and after each merge to `main`.
+GitHub Actions runs the checks and the API tests on every pull request and after each merge to `main`.
