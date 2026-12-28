@@ -9,7 +9,8 @@
   },
   "scripts": {
     "test": "playwright test",
-    "test:ui": "playwright test --ui",
+    "test:api": "playwright test --project=api",
+    "ui-mode": "playwright test --ui",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
